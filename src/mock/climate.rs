@@ -245,7 +245,7 @@ mod tests {
     use super::*;
 
     #[test]
-    fn starts_at_22_celcius_in_auto_mode_with_swing_off() {
+    fn starts_at_22_celsius_in_auto_mode_with_swing_off() {
         let mock = MockClimate::new();
         assert_eq!(mock.temperature(), 22.0);
         assert_eq!(mock.mode(), ClimateMode::Auto);
