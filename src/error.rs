@@ -35,6 +35,18 @@ use core::fmt;
 /// `core::error::Error`, which needs Rust 1.81. That is above the minimum
 /// supported Rust version of this crate, 1.75.0.
 ///
+/// The example calls a function that needs `std::error::Error` with a
+/// `DeviceError`. From Rust 1.81, `std::error::Error` is the same trait as
+/// `core::error::Error`. The example does not compile:
+///
+/// ```compile_fail,E0277
+/// use ind_io::DeviceError;
+///
+/// fn needs_error<E: std::error::Error>(_error: E) {}
+///
+/// needs_error(DeviceError::InvalidInput);
+/// ```
+///
 /// # Examples
 ///
 /// Reject an out-of-range value, and react to the error by its variant:
