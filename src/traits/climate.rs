@@ -126,7 +126,7 @@ pub trait ClimateControl: Sealed {
     ///
     /// Returns [`DeviceError::InvalidInput`] if `celsius` is NaN or infinite.
     /// The temperature is left unchanged. The mock backend enforces this
-    /// limit. The limit has not been checked against a real backend.
+    /// validation rule. The rule has not been checked against a real backend.
     ///
     /// A backend that cannot apply a finite temperature in the current state
     /// returns a [`DeviceError`]. The crate does not specify which variant,
