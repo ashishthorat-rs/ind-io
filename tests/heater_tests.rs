@@ -85,7 +85,7 @@ fn setting_climate_while_off_does_not_turn_it_on() {
 }
 
 #[test]
-fn setting_climate_while_on_does_not_turn_it_on() {
+fn setting_climate_while_on_does_not_turn_it_off() {
     let mut heater = new_heater();
 
     heater.turn_on().unwrap();
