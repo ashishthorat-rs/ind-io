@@ -88,11 +88,12 @@
 //! Every other mock backend, such as [`MockLight`], holds the values of its own
 //! capability and no power state. It accepts a valid value whether the device
 //! is on or off. Changing the power state does not change the values it
-//! holds. For every capability other than power, the examples under
-//! [independent capabilities] check that a valid value is accepted with the
-//! power off and with the power on, and that the value is kept when the power
-//! changes. Whether hardware can keep the values that were set when the power
-//! changes has not been validated.
+//! holds. For every capability other than power, the examples in the
+//! [independent capabilities] section of the [`traits`] page show that a valid
+//! value is accepted with the power off and with the power on, and that the
+//! value is kept when the power is turned off, on and off again. Whether
+//! hardware can keep the values that were set when the power changes has not
+//! been validated.
 //!
 //! The example builds a [`Light`] twice, once with the power off and once with
 //! the power on. Each time, it sets a brightness and checks that the power
@@ -204,6 +205,7 @@
 //! [`SwingMode::Off`]: crate::SwingMode::Off
 //! [`DeviceError::InvalidInput`]: crate::DeviceError::InvalidInput
 //! [provisional]: crate::DeviceError#provisional-variants
+//! [`traits`]: crate::traits
 //! [independent capabilities]: crate::traits#independent-capabilities
 //! [sealed]: crate::traits#sealed-traits
 
