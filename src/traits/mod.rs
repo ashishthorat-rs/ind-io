@@ -30,12 +30,12 @@
 //!
 //! # Independent capabilities
 //!
-//! The capabilities are independent. Under the contract, a setting never
-//! changes the power state, and turning the power on or off keeps every value
-//! that was set. `Speed::Off`, a brightness of 0, a position of 0 and a volume
-//! of 0 are levels of their own capability, not power states, and a device can
-//! be on at any of them. No contract in this crate couples one capability to
-//! another.
+//! The capabilities are independent. Under the contract, setting a value of a
+//! capability other than power never changes the power state, and turning the
+//! power on or off keeps every value that was set. `Speed::Off`, a brightness
+//! of 0, a position of 0 and a volume of 0 are levels of their own capability,
+//! not power states, and a device can be on at any of them. No contract in
+//! this crate couples one capability to another.
 //!
 //! The contract does not promise that hardware can carry out every operation
 //! in every state. A backend may reject an operation that its hardware cannot
@@ -191,11 +191,12 @@
 //! # Ok::<(), ind_io::DeviceError>(())
 //! ```
 //!
-//! The mock backends keep the values that were set across a power change, as
-//! the second example shows. Whether hardware can keep them has not been
-//! validated. Under the contract, a power change that cannot keep the values
-//! is reported as a [`DeviceError`], not as success. [`MockPower`] never fails
-//! a power change, so no example here shows that error.
+//! The mock backends keep the values that were set when the power is turned
+//! off, on and off again, as the second example shows. Whether hardware can
+//! keep them has not been validated. Under the contract, a power change that
+//! cannot keep the values is reported as a [`DeviceError`], not as success.
+//! [`MockPower`] never fails a power change, so no example here shows that
+//! error.
 //!
 //! An air conditioner combines two capabilities besides power: speed and
 //! climate. With the mock backends, a speed leaves the climate settings alone,
