@@ -489,6 +489,7 @@
 
 #![no_std]
 #![forbid(unsafe_code)]
+#![deny(missing_docs)]
 
 // modules
 pub mod devices;
