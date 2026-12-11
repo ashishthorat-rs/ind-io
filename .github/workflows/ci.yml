@@ -24,6 +24,12 @@ jobs:
       - name: Cargo test
         run: cargo test --all-features
 
+      - name: Run examples
+        run: |
+          for f in examples/*/*.rs; do
+            cargo run --example "$(basename "$(dirname "$f")")_$(basename "$f" .rs)"
+          done
+
   msrv:
     name: MSRV (1.75.0)
     runs-on: ubuntu-latest
