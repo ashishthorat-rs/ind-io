@@ -76,7 +76,7 @@ Cargo features are additive, so a feature enabled anywhere in the dependency gra
 - A backend that cannot be written without `unsafe` cannot be added until the lint is relaxed.
 - The attribute says nothing about dependencies, so it does not make the dependency graph free of `unsafe`.
 - The attribute describes this crate's source only. It is not a claim of functional safety or certification.
-- Tests in the crate cannot use `unsafe` either.
+- Unit tests inside the crate cannot use `unsafe` either. The files in `tests/`, the files in `examples/` and the doctests are separate crates, and the attribute does not cover them.
 
 ## Evidence Still Missing
 

@@ -51,7 +51,7 @@ The crate could use `std` by default and become `no_std` when the default featur
 ### Positive
 
 - The core runs on embedded targets and on hosted targets without change.
-- The guarantee is checked on every push and pull request, so it cannot erode without a failing build.
+- The guarantee is checked on every push to `main` and on every pull request to `main`, so it cannot erode without a failing build.
 - The public API contains no `std`-only types, so adding backends later does not break it.
 
 ### Costs
