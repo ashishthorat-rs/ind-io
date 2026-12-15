@@ -11,7 +11,7 @@
 - 2026-10-04 — `refactor(traits): make MediaControl mute state explicit`: mute becomes a state of its own, independent of the volume level.
 - 2026-10-06 — the mocks apply the rule: `feat(mock): add MockLight backend` (brightness 0 is a level) and `feat(mock): add MockMedia backend` (mute is independent of volume).
 - 2026-10-07 — `feat(mock): add MockPosition backend` and `feat(mock): add MockSpeed backend` (position 0 and `Speed::Off` are not power states).
-- 2026-10-12 — `test(air_conditioner): add AirConditioner integration tests`: the rules are enforced at the device level, and `reset` is pinned as a power cycle that ends on with settings unchanged.
+- 2026-10-12 — `test(air_conditioner): add AirConditioner integration tests`: the rules are enforced at the device level, and `reset` is pinned as a power cycle that ends with the device on and the settings unchanged.
 - 2026-10-17 — `test(air_conditioner): assert swing is kept across power changes`.
 
 **Stage:** 1
