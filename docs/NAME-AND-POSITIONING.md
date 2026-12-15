@@ -1,6 +1,6 @@
 # Name and Positioning
 
-This document records what `ind-io` is called, what it claims to be, and what it does not claim. It is a project-identity record, not an architecture decision record: the ADRs in this folder cover technical decisions only. The README will give the short public version and links here. CONTRIBUTING covers contributor guidance.
+This document records what `ind-io` is called, what it claims to be, and what it does not claim. It is a project-identity record, not an architecture decision record: the ADRs in the `decisions` folder cover technical decisions only. The README will give the short public version and links here. CONTRIBUTING covers contributor guidance.
 
 **Decided:** 2026-09-20
 
@@ -14,7 +14,7 @@ The crate name is `ind-io`, and the library name in Rust code is `ind_io` (`use 
 
 ## Meaning
 
-`ind-io` is a name, not an abbreviation of a phrase. It is deliberately left unexpanded. The "ind" leaves room for the industrial direction described below, but it does **not** stand for "Industrial I/O", which is the name of a Linux kernel subsystem (see Naming risks). Documentation must not expand it.
+`ind-io` is a name, not an abbreviation of a phrase. It is deliberately left unexpanded. The "ind" leaves room for the industrial direction described below, but it does **not** stand for "Industrial I/O", which is the name of a Linux kernel subsystem (see Naming Risks). Documentation must not expand it.
 
 ## Why `ind-io`
 
@@ -36,7 +36,7 @@ The state it exposes is configured state: what was last set on a device, not wha
 ## What `ind-io` Does Not Claim
 
 - It is not related to the `industrial-io` crate, which wraps the Linux Industrial I/O (IIO) subsystem for analog hardware such as ADCs and sensors. `ind-io` does no analog I/O, sensor reading or data acquisition.
-- It is not related to Industrunio's IND.I/O Arduino-compatible controller or its Indio Library.
+- It is not related to Industruino's IND.I/O Arduino-compatible controller or its Indio Library.
 - It has no real hardware backend yet. GPIO, ESP32, MQTT and other backends are later stages.
 - It does not implement industrial or building protocols such as Modbus or BACnet.
 - It does not claim compatibility with Matter. The capability traits correspond to Matter clusters conceptually, and nothing has been tested against Matter (ADR-0005).
@@ -47,7 +47,7 @@ The state it exposes is configured state: what was last set on a device, not wha
 
 Capability-based device control for IoT and building automation, with `no_std` traits and in-memory mock backends.
 
-Wording policy, applied to the README, crate documentation, `Cargo.toml` description and keywords, and the reference document:
+Wording policy, applied to the README, crate documentation, and `Cargo.toml` description and keywords:
 
 1. Never expand "ind-io" as "Industrial I/O".
 2. Describe the crate by its capabilities and devices, not by its name.
@@ -84,6 +84,6 @@ Wording policy, applied to the README, crate documentation, `Cargo.toml` descrip
 
 Reopen this document when any of these happens:
 
-- The first real hardware backend lands: update "what `ind-io` controls" and "what `ind-io` does not claim", which describe Stage 1;
+- The first real hardware backend lands: update "What `ind-io` Controls" and "What `ind-io` Does Not Claim", which describe Stage 1;
 - A first industrial backend, such as Modbus or BACnet, is planned: reconsider the wording policy and whether the description and keywords can now name industrial use;
 - A review finds that the README's first paragraph reads like the Linux IIO crate, which means the wording policy is not working.
