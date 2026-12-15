@@ -23,7 +23,7 @@ Two questions have to be settled together because they interact.
 
 The first is the minimum supported Rust version (MSRV). It must be fixed from the first release, because every later change is checked against it.
 
-The second is the lockfile. `Cargo.lock` records exact dependency versions and carries a format version of its own. Format v4 can be read from Cargo 1.78 and is written by default from Cargo 1.83. A developer on a current toolchain therefore writes a v4 file, which Cargo 1.75.0 cannot read. Stage 1 has no dependencies, so the lockfile holds nothing of value today. The policy still has to be right before Stage 2 adds the first dependency.
+The second is the lockfile. `Cargo.lock` records exact dependency versions and carries a format version of its own. Format v4 can be read from Cargo 1.78 and is written by default from Cargo 1.83, so Cargo 1.75.0 cannot read a v4 file. Cargo takes the format of a new lockfile from `rust-version`: with `rust-version = "1.75.0"`, as in this crate, a current Cargo writes v3, which Cargo 1.75.0 can read, and without it a current Cargo writes v4. Stage 1 has no dependencies, so the lockfile holds nothing of value today. The policy still has to be right before Stage 2 adds the first dependency.
 
 ## Decision
 
@@ -31,7 +31,7 @@ The crate declares `rust-version = "1.75.0"` in `Cargo.toml`.
 
 The CI MSRV job installs Rust 1.75.0 and runs `cargo check` and `cargo test` on every push and pull request to `main`. A claim that is not built on that version is not treated as honest.
 
-`Cargo.lock` is not committed. This is a library, and CI starts from a clean checkout, so the MSRV job resolves dependencies with Cargo 1.75.0 itself. When checking the MSRV locally with `cargo +1.75.0`, delete `Cargo.lock` first, because a lockfile written by a newer Cargo cannot be read.
+`Cargo.lock` is not committed. This is a library, and CI starts from a clean checkout, so the MSRV job resolves dependencies with Cargo 1.75.0 itself. When checking the MSRV locally with `cargo +1.75.0`, delete `Cargo.lock` first, because Cargo 1.75.0 cannot read a lockfile in format v4.
 
 Clippy runs on stable only. It does not show whether the crate compiles on the MSRV, and the lint set of an older Clippy differs from stable's.
 
@@ -57,7 +57,7 @@ The version could be written in `Cargo.toml` and checked by hand.
 
 A committed lockfile makes every build use the same dependency versions.
 
-**Not adopted in Stage 1.** The crate has no dependencies, so the file would hold nothing. A library's lockfile is not used by the crates that depend on it. A file written by a current toolchain also cannot be read by 1.75.0. This should be reconsidered when Stage 2 adds dependencies.
+**Not adopted in Stage 1.** The crate has no dependencies, so the file would hold nothing. A library's lockfile is not used by the crates that depend on it. A file in format v4 cannot be read by 1.75.0, and the format that Cargo writes depends on `rust-version`. This should be reconsidered when Stage 2 adds dependencies.
 
 ### Run Clippy on the MSRV as well
 
