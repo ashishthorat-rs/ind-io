@@ -70,8 +70,8 @@ use core::fmt;
 /// assert_eq!(advice, "use a brightness from 0 to 100");
 /// ```
 ///
-/// Format an error with a width. The flag `>` puts the text at the right end
-/// and the flag `<` puts it at the left end:
+/// Format an error with a width. The alignment `>` puts the text at the
+/// right end and the alignment `<` puts it at the left end:
 ///
 /// ```
 /// use ind_io::DeviceError;
@@ -120,7 +120,7 @@ pub enum DeviceError {
     /// [`set_channel`]: crate::traits::MediaControl::set_channel
     /// [`set_temperature`]: crate::traits::ClimateControl::set_temperature
     InvalidInput,
-    /// A backend does not offer the requested operation, such as swing on a
+    /// A backend does not support the requested operation, such as swing on a
     /// climate backend that has none.
     ///
     /// This variant is provisional. No type in this crate returns it, and its
