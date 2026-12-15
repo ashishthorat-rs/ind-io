@@ -43,7 +43,7 @@ use ind_io::traits::PowerControl;
 use ind_io::Switch;
 ```
 
-The trait must be in scope for its trait methods to be called with method syntax, so a root re-export would not remove the need to import the trait. It would only add a second path before the paths are proven.
+The trait must be in scope for its trait methods to be called with method syntax, so a root re-export would not remove the need to import the trait. It would only add another path before the paths are proven.
 
 A prelude is deferred until the 0.5.0 API freeze. Users import traits explicitly until then.
 
@@ -63,7 +63,7 @@ Users could import everything through its module, with no root re-exports.
 
 The root could re-export the traits and the mocks as well.
 
-**Not adopted.** It fixes a second path for every trait, and it puts test doubles beside the production devices. Keeping the mocks under `mock` marks them as a different kind of item.
+**Not adopted.** It fixes another path for every trait, and it puts test doubles beside the production devices. Keeping the mocks under `mock` marks them as a different kind of item.
 
 ### A prelude now
 
@@ -88,7 +88,7 @@ The `mock` module could be compiled only when a `mock` feature is enabled.
 
 ### Costs
 
-- Devices, `DeviceError` and the enums are reachable by two paths, for example `ind_io::Fan` and `ind_io::devices::Fan`. Both paths are public API and therefore become compatibility commitments.
+- Every public type and trait is reachable by more than one path. A device has three: `ind_io::Fan`, `ind_io::devices::Fan` and `ind_io::devices::fan::Fan`. `DeviceError` and the three enums have two, for example `ind_io::DeviceError` and `ind_io::error::DeviceError`, or `ind_io::Speed` and `ind_io::types::Speed`. Each trait and each mock backend has two, for example `ind_io::traits::PowerControl` and `ind_io::traits::power::PowerControl`, or `ind_io::mock::MockPower` and `ind_io::mock::power::MockPower`. All of these paths are public API and therefore become compatibility commitments.
 - Users must import each trait they use. Examples and documentation need the extra `use` lines until a prelude exists.
 - The mocks are part of the default crate build and public API in Stage 1. Changing them is a semantic-versioning concern, even though they are test doubles.
 - The decision concerns the Stage 1 layout. The module layout may need to change when real backends are added.
@@ -97,7 +97,7 @@ The `mock` module could be compiled only when a `mock` feature is enabled.
 
 Stage 2 and later work must establish:
 
-- Whether the Phase 8 examples and real backends make the trait imports awkward enough to justify a prelude, and what it should contain.
+- Whether the examples and real backends make the trait imports awkward enough to justify a prelude, and what it should contain.
 - Whether the mock backends should move behind a feature once real backends exist.
 - Where real backends should live in the module layout.
 - Whether the root re-exports should change at the 0.5.0 API freeze.
