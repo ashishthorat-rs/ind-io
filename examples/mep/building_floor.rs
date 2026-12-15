@@ -13,7 +13,7 @@
 //! not shed is never restored by the floor. If someone switches a floor-shed
 //! load back on manually, the next budget change treats it like any other
 //! load that is on. The floor tracks the reported power state, not who last
-//! changed it. The devices retain their own settings while off, so a restored
+//! changed it. The devices keep their own settings while off, so a restored
 //! load comes back with its previous configuration.
 //!
 //! The shedding code receives the devices as `&mut dyn PowerControl`. The
@@ -327,7 +327,8 @@ fn main() -> Result<(), DeviceError> {
     assert_eq!(floor.power_states(), [true, true, false, true]);
     assert_eq!(floor.estimated_watts(), 2_050);
 
-    // Every device kept its own settings while it was off.
+    // The heater, the air purifier and the ventilation kept their own
+    // settings while they were off. The lighting was never switched off.
     assert_eq!(floor.heater.mode(), ClimateMode::Heat);
     assert_eq!(floor.heater.temperature(), 21.5);
     assert_eq!(floor.air_purifier.speed(), Speed::Low);

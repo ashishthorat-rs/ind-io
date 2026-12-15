@@ -1,8 +1,7 @@
 //! A chiller staged by return-water temperature, with a restart lockout.
 //!
-//! The crate has no chiller type, so the example uses an `AirConditioner`,
-//! the same type that can control a bedroom air conditioner, with mock
-//! backends. It uses the power, speed and climate capabilities to
+//! The crate has no chiller type, so the example uses an `AirConditioner`
+//! with mock backends. It uses the power, speed and climate capabilities to
 //! demonstrate application-level chiller logic and does not model real
 //! equipment. The speed capability is mapped to illustrative capacity
 //! stages, and the climate capability sets a chilled-water supply target

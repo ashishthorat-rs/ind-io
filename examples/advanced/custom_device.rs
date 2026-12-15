@@ -4,7 +4,7 @@
 //! cannot implement them, and it cannot be passed to code bounded by them.
 //! It can still own ind-io devices, call their capabilities, and pass those
 //! devices to code bounded by the traits. Here, a custom ceiling fan owns a
-//! `Fan` and a `Light`. Each component retains its own power state and
+//! `Fan` and a `Light`. Each component keeps its own power state and
 //! configuration. The custom `night_mode` method coordinates both parts. It
 //! is application logic, and it is not atomic. Run it with
 //! `cargo run --example advanced_custom_device`.
@@ -71,7 +71,7 @@ fn main() -> Result<(), DeviceError> {
     assert_eq!(ceiling_fan.light.brightness(), 20);
 
     // Switching off the light does not affect the fan.
-    // The light also retains its configured brightness.
+    // The light also keeps its configured brightness.
     ceiling_fan.light.turn_off()?;
 
     print_power("fan", &ceiling_fan.fan);

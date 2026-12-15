@@ -13,7 +13,7 @@ use ind_io::mock::{MockPosition, MockPower};
 use ind_io::traits::{PositionControl, PowerControl};
 use ind_io::{Curtain, DeviceError};
 
-/// Moves a device towards a target in steps of at most `step` percent.
+/// Moves a device toward a target in steps of at most `step` percent.
 ///
 /// Returns the number of position commands sent. A zero step is rejected
 /// with `DeviceError::InvalidInput`.
