@@ -51,8 +51,8 @@ pub trait LightControl: Sealed {
     ///
     /// Only the brightness changes. The power state does not. The mock backend
     /// accepts a brightness while the device is off, and the device stays off.
-    /// A backend may reject a brightness that its hardware cannot accept in
-    /// the current state.
+    /// Under the contract, a backend may reject a brightness that its hardware
+    /// cannot accept in the current state.
     ///
     /// # Errors
     ///
@@ -60,9 +60,9 @@ pub trait LightControl: Sealed {
     /// brightness is left unchanged. The mock backend enforces this limit. The
     /// limit has not been checked against a real backend.
     ///
-    /// A backend that cannot apply a valid brightness in the current state
-    /// returns a [`DeviceError`]. The crate does not specify which variant,
-    /// and no type in this crate does so.
+    /// Under the contract, a backend that cannot apply a valid brightness in
+    /// the current state returns a [`DeviceError`]. The crate does not
+    /// specify which variant, and no type in this crate does so.
     ///
     /// # Examples
     ///

@@ -128,9 +128,9 @@ pub trait ClimateControl: Sealed {
     /// The temperature is left unchanged. The mock backend enforces this
     /// validation rule. The rule has not been checked against a real backend.
     ///
-    /// A backend that cannot apply a finite temperature in the current state
-    /// returns a [`DeviceError`]. The crate does not specify which variant,
-    /// and no type in this crate does so.
+    /// Under the contract, a backend that cannot apply a finite temperature
+    /// in the current state returns a [`DeviceError`]. The crate does not
+    /// specify which variant, and no type in this crate does so.
     ///
     /// # Examples
     ///

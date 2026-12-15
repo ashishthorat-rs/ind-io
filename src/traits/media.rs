@@ -253,9 +253,9 @@ pub trait MediaControl: Sealed {
     /// channel is `u32::MAX`. The limit has not been checked against a real
     /// backend.
     ///
-    /// A backend that cannot select a valid channel returns a
-    /// [`DeviceError`]. The crate does not specify which variant, and no type
-    /// in this crate does so.
+    /// Under the contract, a backend that cannot select a valid channel
+    /// returns a [`DeviceError`]. The crate does not specify which variant,
+    /// and no type in this crate does so.
     ///
     /// # Examples
     ///
@@ -306,9 +306,9 @@ pub trait MediaControl: Sealed {
     /// volume is left unchanged. The mock backend enforces this limit. The
     /// limit has not been checked against a real backend.
     ///
-    /// A backend that cannot apply a valid volume in the current state
-    /// returns a [`DeviceError`]. The crate does not specify which variant,
-    /// and no type in this crate does so.
+    /// Under the contract, a backend that cannot apply a valid volume in the
+    /// current state returns a [`DeviceError`]. The crate does not specify
+    /// which variant, and no type in this crate does so.
     ///
     /// # Examples
     ///

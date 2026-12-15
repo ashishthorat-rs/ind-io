@@ -54,9 +54,9 @@ pub trait SpeedControl: Sealed {
     /// Sets the speed.
     ///
     /// Only the speed changes. The power state does not. The mock backend
-    /// accepts a speed while the device is off, and the device stays off. A
-    /// backend may reject a speed that its hardware cannot accept in the
-    /// current state.
+    /// accepts a speed while the device is off, and the device stays off.
+    /// Under the contract, a backend may reject a speed that its hardware
+    /// cannot accept in the current state.
     ///
     /// # Errors
     ///

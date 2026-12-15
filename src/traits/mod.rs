@@ -38,8 +38,8 @@
 //! this crate couples one capability to another.
 //!
 //! The contract does not promise that hardware can carry out every operation
-//! in every state. A backend may reject an operation that its hardware cannot
-//! accept in the current state. Under the contract, a backend that rejects an
+//! in every state. Under the contract, a backend may reject an operation that
+//! its hardware cannot accept in the current state; a backend that rejects an
 //! operation reports an error, and does not change another capability to
 //! simulate success. The mock backends accept a call that sets or steps a
 //! value while the device is off, as long as the value is valid.
