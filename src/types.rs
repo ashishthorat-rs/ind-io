@@ -18,15 +18,15 @@ pub(crate) const MAX_PERCENT: u8 = 100;
 ///
 /// [`Speed::Off`] is a level of the speed capability, not a power state. A
 /// device can be on while its speed is `Off`, and setting a speed does not
-/// change the power state. A backend may reject a speed that its hardware
-/// cannot accept in the current state, for example while the device is off.
-/// The mock backends do not.
+/// change the power state. Under the contract, a backend may reject a speed
+/// that its hardware cannot accept in the current state, for example while
+/// the device is off. The mock backends do not.
 ///
 /// # Comparing speeds
 ///
 /// `Speed` implements neither `PartialOrd` nor `Ord`. To compare levels, rank
 /// the variants in your own code. The enum is `#[non_exhaustive]`, so a
-/// `match` over its variants needs a wildcard arm.
+/// `match` over its variants in another crate needs a wildcard arm.
 ///
 /// # Examples
 ///
@@ -38,7 +38,7 @@ pub(crate) const MAX_PERCENT: u8 = 100;
 /// use ind_io::traits::{PowerControl, SpeedControl};
 /// use ind_io::{Fan, Speed};
 ///
-/// let mut fan = Fan::new(MockPower::new(), MockSpeed::new());
+/// let mut fan = Fan::new(MockPower::with_state(false), MockSpeed::new());
 ///
 /// fan.set_speed(Speed::High)?;
 /// assert!(!fan.is_on());
@@ -72,7 +72,7 @@ pub(crate) const MAX_PERCENT: u8 = 100;
 #[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Speed {
-    /// The lowest named level.
+    /// The `Off` speed, the lowest named level.
     ///
     /// This is a level of the speed capability, not a power state. A device
     /// can be on at `Off`.
@@ -83,7 +83,7 @@ pub enum Speed {
     Medium,
     /// A high speed.
     High,
-    /// The highest named level.
+    /// The turbo speed, the highest named level.
     Turbo,
 }
 
@@ -121,7 +121,7 @@ pub enum ClimateMode {
     Cool,
     /// Heating mode.
     Heat,
-    /// Dehumidifying mode.
+    /// Dry mode: the air is dehumidified.
     Dry,
     /// Fan-only mode: air circulates without cooling or heating.
     Fan,
@@ -171,11 +171,11 @@ pub enum ClimateMode {
 #[non_exhaustive]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum SwingMode {
-    /// The vane does not move.
+    /// Swing is off: the vane does not move.
     Off,
-    /// The vane swings up and down.
+    /// Vertical swing: the vane swings up and down.
     Vertical,
-    /// The vane swings from side to side.
+    /// Horizontal swing: the vane swings from side to side.
     Horizontal,
     /// The vane swings in both directions.
     Both,
