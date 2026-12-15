@@ -21,7 +21,7 @@ fn starts_off() {
 }
 
 #[test]
-fn turn_on_turn_off_change_power_state() {
+fn turn_on_and_turn_off_change_power_state() {
     let mut light = new_light();
     light.turn_on().unwrap();
     assert!(light.is_on());
