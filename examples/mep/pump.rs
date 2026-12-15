@@ -4,7 +4,7 @@
 //! backends, for its power and speed capabilities. The speed stands in for a
 //! made-up drive speed. The station has two pumps. When there is demand, the
 //! pump with fewer run ticks leads, and at peak demand the other pump
-//! assists. The lead therefore changes between demand episodes, and the run
+//! assists. The lead can therefore change between demand episodes, and the run
 //! ticks of the two pumps stay close.
 //!
 //! The rotation, the run ticks and the demand are application logic over

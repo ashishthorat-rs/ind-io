@@ -3,7 +3,7 @@
 //! The crate has no valve type, so the example uses a `Curtain`, built from
 //! mock backends, for its power and position capabilities. A position of 0
 //! is closed and 100 is fully open. The example models a main valve and a
-//! bypass valve in parallel. It does not model real valves or pipework.
+//! bypass valve in parallel. It does not model real valves or piping.
 //!
 //! The transfer moves the opening from one valve to the other in steps. The
 //! valve that is opening moves first, so the combined opening never drops
@@ -72,7 +72,7 @@ fn print_steps(from_name: &str, to_name: &str, steps: &[(u8, u8)]) {
     }
 }
 
-/// Asserts that the combined opening never drops below REQUIRED_PERCENT.
+/// Asserts that the combined opening never drops below `REQUIRED_PERCENT`.
 fn assert_opening_kept(steps: &[(u8, u8)]) {
     for &(from, to) in steps {
         assert!(combined_percent(from, to) >= REQUIRED_PERCENT);

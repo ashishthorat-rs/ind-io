@@ -147,7 +147,7 @@ fn main() -> Result<(), DeviceError> {
     assert_eq!(zones[3].demand(), Demand::Heating);
     assert_eq!(zones[3].thermostat.temperature(), 16.0);
 
-    // The zones that became idle are switched off, but retain their
+    // The zones that became idle are switched off, but keep their
     // previously configured climate mode and target.
     assert!(!zones[0].thermostat.is_on());
     assert_eq!(zones[0].thermostat.mode(), ClimateMode::Heat);
