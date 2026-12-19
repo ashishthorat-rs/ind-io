@@ -3,7 +3,13 @@ name         = "ind-io"
 version      = "0.1.0"
 edition      = "2021"
 rust-version = "1.75.0"
-license = "MIT OR Apache-2.0"
+description  = "Capability-based device control for IoT and building automation, with no_std traits and in-memory mock backends."
+license      = "MIT OR Apache-2.0"
+repository   = "https://github.com/ashishthorat-rs/ind-io"
+readme       = "README.md"
+keywords     = ["no-std", "iot", "device-control", "building-automation", "mock"]
+categories   = ["no-std", "embedded"]
+exclude      = ["/.github/", "/docs/"]
 
 [[example]]
 name = "basic_air_conditioner"
