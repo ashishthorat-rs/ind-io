@@ -92,9 +92,9 @@ The `mock` module could be compiled only when a `mock` feature is enabled.
 
 ### Costs
 
-- Every public type and trait is reachable by more than one path. A device has three: `ind_io::Fan`, `ind_io::devices::Fan` and `ind_io::devices::fan::Fan`. `DeviceError` and the three enums have two, for example `ind_io::DeviceError` and `ind_io::error::DeviceError`, or `ind_io::Speed` and `ind_io::types::Speed`. Each trait and each mock backend has two, for example `ind_io::traits::PowerControl` and `ind_io::traits::power::PowerControl`, or `ind_io::mock::MockPower` and `ind_io::mock::power::MockPower`. All of these paths are public API and therefore become compatibility commitments.
+- Every public type and trait is reachable by more than one path. A device has three: `ind_io::Fan`, `ind_io::devices::Fan` and `ind_io::devices::fan::Fan`. `DeviceError` and the three enums have two, for example `ind_io::DeviceError` and `ind_io::error::DeviceError`, or `ind_io::Speed` and `ind_io::types::Speed`. Each trait and each mock backend has two, for example `ind_io::traits::PowerControl` and `ind_io::traits::power::PowerControl`, or `ind_io::mock::MockPower` and `ind_io::mock::power::MockPower`. All of these paths are public API. Moving or removing one can break downstream code and requires deliberate consideration. Before 1.0.0, these paths may still change as the API evolves; their public visibility does not guarantee backward compatibility.
 - Users must import each trait they use. Examples and documentation need the extra `use` lines until a prelude exists.
-- The mocks are part of the default crate build and public API in Stage 1. Changing them is a semantic-versioning concern, even though they are test doubles.
+- The mocks are part of the default crate build and public API in Stage 1. Changes to their public interfaces can affect downstream compatibility, even though they are test doubles.
 - The decision concerns the Stage 1 layout. The module layout may need to change when real backends are added.
 
 ## Evidence Still Missing
