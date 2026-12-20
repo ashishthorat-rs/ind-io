@@ -76,7 +76,7 @@ The public capability traits could describe application-facing semantics, while 
 
 - Device structs may require multiple generic parameters to represent their composed capabilities.
 - Trait implementations can become verbose as devices combine more capabilities.
-- Users must import the relevant traits to access their methods. A prelude is deferred until the 0.5.0 API freeze.
+- Users must import the relevant traits to access their methods. A prelude is deferred for consideration during the 0.5.0 API review (ADR-0003).
 - A backend's overridden default method is not automatically invoked when the corresponding default method is called on a device; the device's trait default uses the device's own primitive methods.
 - Forwarding default methods to a backend's native implementation may be considered in Stage 2 if a backend offers one with a real benefit (ADR-0009). Testing it needs crate-internal test doubles (ADR-0011). Adopting it would be recorded in a new ADR.
 - The type system does not distinguish a device from a backend. A device can therefore be used as a component of another device when it implements the required capability. For example, a `Fan` can satisfy a type parameter of a `Thermostat` that is bounded by `PowerControl`. In that case, calls are delegated through the fan's own implementation to its backend. This composition is not currently required by the crate.

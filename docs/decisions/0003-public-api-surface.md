@@ -45,7 +45,11 @@ use ind_io::Switch;
 
 The trait must be in scope for its trait methods to be called with method syntax, so a root re-export would not remove the need to import the trait. It would only add another path before the paths are proven.
 
-A prelude is deferred until the 0.5.0 API freeze. Users import traits explicitly until then.
+A prelude is deferred for consideration during the 0.5.0 API review. Users import traits explicitly until then.
+
+The 0.5.0 API freeze is the planned milestone for reviewing the public API before the project moves toward its 1.0.0 release. The 0.5.0 API review will assess the capability traits, the device interfaces, the backend contracts, the error types and the other public types.
+
+The freeze is a review and stabilization milestone, not a declaration that the API is stable or that backward compatibility is guaranteed. Changes may still be made before 1.0.0 as the implementation, the hardware integrations and external usage provide evidence for improvements. API stability and the compatibility commitments of the project will be declared separately when the 1.0.0 release is approved.
 
 A root `pub use` is added only after the item it exports exists. In practice each device is added in one commit and exported in the next. The first version of `lib.rs` re-exported items that did not exist yet, and that was reverted.
 
@@ -69,7 +73,7 @@ The root could re-export the traits and the mocks as well.
 
 A `prelude` module could re-export the traits and the common types.
 
-**Deferred.** A prelude is a promise about which names a glob import brings in, and adding to it later can cause name clashes in users' code. The set of items is not yet proven, so it waits for the API freeze.
+**Deferred.** A prelude is a promise about which names a glob import brings in, and adding to it later can cause name clashes in users' code. The set of items is not yet proven, so its introduction is deferred until the API has been reviewed.
 
 ### Gate the mocks behind a feature
 
@@ -100,4 +104,4 @@ Stage 2 and later work must establish:
 - Whether the examples and real backends make the trait imports awkward enough to justify a prelude, and what it should contain.
 - Whether the mock backends should move behind a feature once real backends exist.
 - Where real backends should live in the module layout.
-- Whether the root re-exports should change at the 0.5.0 API freeze.
+- Whether the root re-exports should change as a result of the 0.5.0 API review.
