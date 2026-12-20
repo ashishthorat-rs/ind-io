@@ -29,7 +29,7 @@ Stage 1 needs a design that supports generic control, mock-backed testing, and d
 
 For Stage 1, device types implement the public capability traits corresponding to the capabilities they compose.
 
-Backends implement the same capability traits as devices. A device can therefore be used anywhere a value implementing the corresponding capability trait is accepted.
+Backends implement the same capability traits as devices. Consequently, both devices and backends can be used wherever the corresponding capability trait is required.
 
 Device structs compose the required capability implementations and delegate primitive operations to them. The device acts as the composition boundary, while the capability traits define the public behavioral contract.
 
@@ -37,7 +37,7 @@ Devices add no behavior of their own. They do not duplicate capability semantics
 
 Trait bounds must be scoped to the requirements of each implementation. A device's implementation of one capability requires only the component needed for that capability. Constructors, however, require all components necessary to construct a valid device.
 
-Default methods belong to the public capability traits and operate through the device's own trait implementation. They are not automatically forwarded to a backend's corresponding default-method override; see ADR-0009 for why default methods stay callable through trait objects.
+Default methods belong to the public capability traits and operate through the device's own trait implementation. A device does not automatically forward a default-method call to the corresponding backend override; the trait default executes using the device's primitive methods. See ADR-0009 for the decision to keep default methods callable through trait objects.
 
 This decision deliberately avoids introducing separate backend-facing traits before real backends have shown the need.
 
@@ -92,4 +92,4 @@ Stage 2 and later work must establish:
 - Whether real devices require behavior beyond composition and delegation.
 - Whether forwarding default methods to backends provides the expected semantics.
 - Whether crate-internal test doubles can validate backend forwarding behavior (ADR-0011).
-- Whether a future device grouping and other trait-object consumers work cleanly with the current capability and device model.
+- Whether future device grouping and other consumers of trait objects work cleanly with the current capability and device model.
