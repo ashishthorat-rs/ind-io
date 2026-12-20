@@ -21,7 +21,7 @@
 
 Everything a crate exports becomes part of its public API, and changes to those public items can be subject to semantic-versioning compatibility rules. Moving or renaming an item later is a breaking change. The crate therefore has to decide, early, which items users can reach and by which paths.
 
-`ind-io` has five groups of public items: the capability traits, the devices, the error type, the shared types such as `Speed`, and the mock backends. The traits and the mocks differ from the others in how they are used. The traits are the contract, and they must be in scope for their methods to be called. The mocks are test doubles, not production backends.
+`ind-io` exposes five groups of public items: the capability traits, the devices, the error type, the shared types such as `Speed`, and the mock backends. The traits and the mocks differ from the others in how they are used. The traits are the contract, and they must be in scope for their methods to be called. The mocks are test doubles, not production backends.
 
 The contracts themselves are decided elsewhere: the capability traits in ADR-0005, sealing in ADR-0007, the devices in ADR-0012. This ADR decides only what is exported and where.
 
