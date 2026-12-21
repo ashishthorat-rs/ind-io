@@ -24,6 +24,7 @@ When changing code, examples, or `Cargo.toml`, also run the example loop and the
 
 <!--
 If the pull request includes code or other material from a third party, tick the box and identify its source and applicable license below. Otherwise, write `None`.
+Leave an empty line between the box and the text that you write, so that the rendered text does not become part of the box line.
 Submit only contributions that you have the right to license under the terms that the section `License` of `CONTRIBUTING.md` states.
 -->
 
