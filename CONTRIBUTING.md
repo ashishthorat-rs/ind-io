@@ -228,7 +228,7 @@ Follow this process:
    git push -u origin <branch>
    ```
 
-4. **Open a pull request.** Target `main` in the project repository. Explain what the change does and why it is needed. State which checks you ran, and do not claim checks that you did not run.
+4. **Open a pull request.** Target `main` in the project repository. GitHub prefills the description with the pull request template, `.github/PULL_REQUEST_TEMPLATE.md`. Fill in its three sections: `Summary`, `Verified locally`, and `Third-party material`. Explain what the change does and why it is needed. State which checks you ran, and do not claim checks that you did not run.
 
 5. **Keep the description self-contained.** Refer only to files, decision records, issues, and commits that a reviewer can access in the repository. Format the description so that each paragraph or list item has its own line.
 
