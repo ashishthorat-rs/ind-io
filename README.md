@@ -149,6 +149,6 @@ Contributions of all sizes are welcome, including bug reports, documentation imp
 - Apache License, Version 2.0 ([`LICENSE-APACHE`](https://github.com/ashishthorat-rs/ind-io/blob/main/LICENSE-APACHE)).
 - MIT license ([`LICENSE-MIT`](https://github.com/ashishthorat-rs/ind-io/blob/main/LICENSE-MIT)).
 
-Submit only contributions that you have the right to license under these terms. If a contribution includes code or other material from a third party, identify its source and applicable license in the pull request.
+Submit only contributions that you have the right to license under the terms of both licenses above. If a contribution includes code or other material from a third party, identify its source and applicable license in the pull request.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
