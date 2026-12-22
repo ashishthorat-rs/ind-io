@@ -2,7 +2,7 @@
 
 <!--
 Explain what the change does and why it is needed.
-Refer only to files, decision records, issues, and commits that a reviewer can access in the repository.
+Refer only to files, decision records, issues, and commits that a reviewer can access in the repository, and to the source and license of third-party material.
 Format the description so that each paragraph or list item has its own line.
 Keep each pull request focused on one subject.
 -->
