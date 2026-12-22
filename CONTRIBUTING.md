@@ -222,19 +222,21 @@ Follow this process:
 
 2. **Make focused commits.** Keep each commit limited to one logical change and run the four required checks on every commit.
 
-3. **Push your branch.** Push it to your fork:
+3. **Record user-visible changes.** If your change alters what users of the crate can see, such as its public API, its behavior, its minimum supported Rust version, or its Cargo features, add one line about it to `CHANGELOG.md` under `## [Unreleased]`, in the group that fits the change, for example `### Added`, `### Changed`, `### Fixed`, or `### Security`. Add that heading if it is missing. If a line under `## [Unreleased]` already covers the item that you change, update that line instead of adding a new one. Changes that only touch documentation, tests, or CI, and refactors that do not change behavior, need no entry.
+
+4. **Push your branch.** Push it to your fork:
 
    ```sh
    git push -u origin <branch>
    ```
 
-4. **Open a pull request.** Target `main` in the project repository. GitHub prefills the description with the pull request template, `.github/PULL_REQUEST_TEMPLATE.md`. Fill in its three sections: `Summary`, `Verified locally`, and `Third-party material`. Explain what the change does and why it is needed. State which checks you ran, and do not claim checks that you did not run.
+5. **Open a pull request.** Target `main` in the project repository. GitHub prefills the description with the pull request template, `.github/PULL_REQUEST_TEMPLATE.md`. Fill in its three sections: `Summary`, `Verified locally`, and `Third-party material`. Explain what the change does and why it is needed. State which checks you ran, and do not claim checks that you did not run.
 
-5. **Keep the description self-contained.** Refer only to files, decision records, issues, and commits that a reviewer can access in the repository. Format the description so that each paragraph or list item has its own line.
+6. **Keep the description self-contained.** Refer only to files, decision records, issues, and commits that a reviewer can access in the repository. Format the description so that each paragraph or list item has its own line.
 
-6. **Address review feedback.** Make requested changes in focused commits, respond to review comments, and rerun the relevant checks.
+7. **Address review feedback.** Make requested changes in focused commits, respond to review comments, and rerun the relevant checks.
 
-7. **Wait for CI.** All six CI jobs must pass before the pull request is merged:
+8. **Wait for CI.** All six CI jobs must pass before the pull request is merged:
    - `Test (stable)`
    - `MSRV (1.75.0)`
    - `no_std compile check`
