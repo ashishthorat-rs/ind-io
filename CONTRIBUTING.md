@@ -232,7 +232,7 @@ Follow this process:
 
 5. **Open a pull request.** Target `main` in the project repository. GitHub prefills the description with the pull request template, `.github/PULL_REQUEST_TEMPLATE.md`. Fill in its three sections: `Summary`, `Verified locally`, and `Third-party material`. Explain what the change does and why it is needed. State which checks you ran, and do not claim checks that you did not run.
 
-6. **Keep the description self-contained.** Refer only to files, decision records, issues, and commits that a reviewer can access in the repository. Format the description so that each paragraph or list item has its own line.
+6. **Keep the description self-contained.** Refer only to files, decision records, issues, and commits that a reviewer can access in the repository, and to the source and license of third-party material (see [License](#license)). Format the description so that each paragraph or list item has its own line.
 
 7. **Address review feedback.** Make requested changes in focused commits, respond to review comments, and rerun the relevant checks.
 
@@ -503,6 +503,6 @@ Do not introduce unsafe code or weaken this restriction without an approved arch
 - Apache License, Version 2.0 ([`LICENSE-APACHE`](LICENSE-APACHE)).
 - MIT license ([`LICENSE-MIT`](LICENSE-MIT)).
 
-Submit only contributions that you have the right to license under these terms. If a contribution includes code or other material from a third party, identify its source and applicable license in the pull request.
+Submit only contributions that you have the right to license under the terms of both licenses above. If a contribution includes code or other material from a third party, identify its source and applicable license in the pull request.
 
 Unless you explicitly state otherwise, any contribution intentionally submitted for inclusion in the work by you, as defined in the Apache-2.0 license, shall be dual licensed as above, without any additional terms or conditions.
