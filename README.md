@@ -1,6 +1,8 @@
 # ind-io
 
 [![CI](https://github.com/ashishthorat-rs/ind-io/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ashishthorat-rs/ind-io/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/ind-io.svg)](https://crates.io/crates/ind-io)
+[![docs.rs](https://img.shields.io/docsrs/ind-io)](https://docs.rs/ind-io)
 
 Capability-based device control for IoT and building automation, with `no_std` traits and in-memory mock backends.
 
@@ -15,6 +17,16 @@ The crate has six capability traits (power, speed, light, position, media and cl
 ## What you can build
 
 Use the capability traits to write device-control code that works with different device types. Compose devices from independent backends, and use in-memory mock backends to develop and test applications without physical hardware. This crate does not provide backends for real hardware, and a backend can be added only inside this crate.
+
+## Installation
+
+Add the crate to a Cargo project:
+
+```sh
+cargo add ind-io
+```
+
+The crate needs Rust 1.75.0 or later. Until version 1.0.0, a new minor version may change the public API.
 
 ## Example
 
@@ -134,7 +146,7 @@ Backends for GPIO, ESP32 and MQTT are planned. None of them is part of this crat
 
 ## Documentation
 
-The crate documentation is built from the source. From a checkout, `cargo doc --no-deps --open` builds it and opens the crate page in a browser. The crate page has sections on getting started, reading state, error handling, the mock backends and the example programs.
+The documentation of the published crate is on [docs.rs](https://docs.rs/ind-io). From a checkout, `cargo doc --no-deps --open` builds the documentation from the source and opens it in a browser. The front page of the documentation has sections on getting started, reading state, error handling, the mock backends and the example programs.
 
 The decision records are in [`docs/decisions`](https://github.com/ashishthorat-rs/ind-io/tree/main/docs/decisions). [`docs/NAME-AND-POSITIONING.md`](https://github.com/ashishthorat-rs/ind-io/blob/main/docs/NAME-AND-POSITIONING.md) records what `ind-io` is called, what it claims to be, and what it does not claim.
 
