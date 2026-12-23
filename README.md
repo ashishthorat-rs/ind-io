@@ -142,6 +142,10 @@ The decision records are in [`docs/decisions`](https://github.com/ashishthorat-r
 
 Contributions of all sizes are welcome, including bug reports, documentation improvements, tests, examples, and code. Read [`CONTRIBUTING.md`](https://github.com/ashishthorat-rs/ind-io/blob/main/CONTRIBUTING.md) before you open a pull request: it explains how to set up the project, which checks to run, how to write commits and pull requests, how decision records work, and how to add a trait method or an example.
 
+## Security
+
+To report a security vulnerability, read [`SECURITY.md`](https://github.com/ashishthorat-rs/ind-io/blob/main/SECURITY.md). Report it privately, and do not describe it in a public issue.
+
 ## License
 
 `ind-io` is dual-licensed under either of the following licenses, at your option:

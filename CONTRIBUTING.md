@@ -17,6 +17,8 @@ Before making a contribution:
 
 ### Reporting a bug
 
+Do not report a security vulnerability in an issue. Report it privately, as described in [`SECURITY.md`](SECURITY.md).
+
 A useful bug report should include:
 
 - A clear description of the problem and the behavior you expected.
