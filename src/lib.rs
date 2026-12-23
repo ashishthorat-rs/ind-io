@@ -503,3 +503,8 @@ pub use devices::{
 };
 pub use error::DeviceError;
 pub use types::{ClimateMode, Speed, SwingMode};
+
+// Runs the Rust code blocks of the README as doctests.
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
