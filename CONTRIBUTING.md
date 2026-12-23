@@ -383,6 +383,8 @@ cargo test --all-features
 
 The suite includes mock backend unit tests, integration tests, and doctests.
 
+The `rust` code blocks of `README.md` are doctests too: `src/lib.rs` includes the README under `cfg(doctest)`, so `cargo test --all-features` compiles and runs them. Write each code block of the README between fences, and label each block that is not Rust, for example as `text` or `sh`, because rustdoc treats an indented block or a block without a label as Rust. The first `rust` block of the README must have the same lines as the first example of the crate documentation, except that the README wraps the statements in `fn main` where the crate documentation ends with a hidden `Ok` line. The test `the_readme_example_is_the_first_example_of_the_crate_documentation` in `tests/lib_tests.rs` compares the two.
+
 ### Unit tests
 
 Unit tests are located in the source file of each mock backend, inside a `#[cfg(test)] mod tests` module.
@@ -405,6 +407,8 @@ For example:
 - `tests/lib_tests.rs` tests `src/lib.rs`.
 
 Integration tests must use the public API through `ind_io::...` and construct devices from mock backends.
+
+The test of the README example is an exception: it reads `README.md` and `src/lib.rs` as text (ADR-0011).
 
 Device source files do not contain device unit tests.
 

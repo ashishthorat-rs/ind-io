@@ -11,6 +11,7 @@
 - 2026-10-12 — `test(air_conditioner): add AirConditioner integration tests`: integration tests begin, one file per device.
 - 2026-10-13 — `test(air_purifier): add AirPurifier integration tests`: each test name states one behavioral claim.
 - 2026-10-23 — `test(error): add DeviceError Display tests`: `tests/error_tests.rs` follows the same layout.
+- 2026-12-23 — `test: compile the README example and compare it with the crate docs`: README Rust code blocks run as doctests, and a test in `tests/lib_tests.rs` checks that the first README example matches the first example of the crate documentation.
 
 **Stage:** 1
 
@@ -29,6 +30,8 @@ Stage 1 tests have two levels.
 **Mock unit tests** sit in the source file of each mock backend, in a `#[cfg(test)] mod tests`. They verify the backend's own contract: its initial state, its limits, and its error cases.
 
 **Integration tests** sit in `tests/`. Each source file that has integration tests gets one file, named `<source-file>_tests.rs`. For example, `tests/air_conditioner_tests.rs` tests `devices/air_conditioner.rs`, and `tests/error_tests.rs` tests `error.rs`. They use only the public API (`ind_io::…`) and build each device from mock backends. Devices have no unit tests in their source files.
+
+One test in `tests/lib_tests.rs` is an exception: it does not use the public API and builds no device. It reads `README.md` and `src/lib.rs` as text and fails when the first `rust` block of the README differs from the first example of the crate documentation after accounting for the `fn main` wrapper and the final `Ok` expression. The `rust` code blocks of the README also run as doctests, through an item of `src/lib.rs` that exists only under `cfg(doctest)`.
 
 Device integration tests verify the contract at the device level:
 
