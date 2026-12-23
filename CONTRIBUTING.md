@@ -438,6 +438,7 @@ Documentation is part of the public API and must remain accurate, complete, and 
 
 Follow these requirements:
 
+- **Review related documents together.** When the public API or an architectural decision changes, review `README.md`, the crate documentation, the decision records, and the implementation together. None may contradict another, although their wording and level of detail may differ.
 - **Document public items.** Every public item must have a documentation comment. The crate uses `#![deny(missing_docs)]`, so a public item without documentation fails compilation.
 - **Document verified behavior.** State what is true in the current implementation and can be established from the code, tests, or decision records. Do not make promises about future behavior. The only forward-looking statement belongs in the `Design direction` section of the crate documentation.
 - **Avoid unsupported claims.** Do not claim hardware behavior, safety, certification, or compliance. The current crate provides mock backends only.
