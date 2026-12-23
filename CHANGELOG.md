@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-23
+
 ### Added
 
 - Six sealed capability traits in `ind_io::traits`: `PowerControl`, `SpeedControl`, `ClimateControl`, `MediaControl`, `LightControl` and `PositionControl`.
@@ -16,3 +18,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - 17 example programs in four groups: `basic`, `advanced`, `hvac` and `mep`.
 - A `no_std` library that uses only `core` and forbids `unsafe` code in its source.
 - Rust 1.75.0 as the minimum supported Rust version (MSRV).
+
+[Unreleased]: https://github.com/ashishthorat-rs/ind-io/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/ashishthorat-rs/ind-io/releases/tag/v0.1.0
