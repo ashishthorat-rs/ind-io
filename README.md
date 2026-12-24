@@ -136,7 +136,7 @@ The crate forbids `unsafe` code with `#![forbid(unsafe_code)]`, so the compiler 
 
 ## Status and limits
 
-The tests and the examples of this crate check the traits only through mock backends and through devices built from them. That does not show that real hardware can satisfy the contracts of the traits. Whether hardware can keep the values that were set across a power change has not been validated, and the limits that the traits name, such as 0 to 100 for a brightness, have not been checked against a real backend. Nothing in this crate is a claim of functional safety, certification or compliance.
+The tests and the examples of this crate check the traits through mock backends and through devices built from them. That does not show that real hardware can satisfy the contracts of the traits. Whether hardware can keep the values that were set across a power change has not been validated, and the limits that the traits name, such as 0 to 100 for a brightness, have not been checked against a real backend. Nothing in this crate is a claim of functional safety, certification or compliance.
 
 ## Planned direction
 
