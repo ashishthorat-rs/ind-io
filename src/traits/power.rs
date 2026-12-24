@@ -7,10 +7,10 @@ use crate::traits::Sealed;
 
 /// The capability to switch power on and off and to read the power state.
 ///
-/// The power state is either on or off. It changes only through this trait,
-/// by [`turn_on`], [`turn_off`], [`toggle`] and [`reset`]. A setting of
-/// another capability, such as a speed or a brightness, leaves it alone; see
-/// [independent capabilities].
+/// The power state exposed by this trait is either on or off. The trait
+/// provides four operations for changing it: [`turn_on`], [`turn_off`],
+/// [`toggle`] and [`reset`]. A setting of another capability, such as a speed
+/// or a brightness, leaves it alone; see [independent capabilities].
 ///
 /// `Speed::Off`, a brightness of 0, a position of 0 and a volume of 0 are not
 /// power states. A device can be on at any of them.
