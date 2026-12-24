@@ -125,3 +125,61 @@ fn the_readme_example_is_the_first_example_of_the_crate_documentation() {
         "the README example differs from the crate documentation"
     );
 }
+
+// Keeps the derived traits of the public types, and `Default` on the mock
+// backends. Removing one would break code that uses the crate. Each call below
+// compiles only while the type has the traits that the bounds name.
+mod public_traits {
+    use std::fmt::Debug;
+
+    use ind_io::mock::{MockClimate, MockLight, MockMedia, MockPosition, MockPower, MockSpeed};
+    use ind_io::{
+        AirConditioner, AirPurifier, ClimateMode, Curtain, DeviceError, Fan, Heater, Light, Speed,
+        SwingMode, Switch, Television, Thermostat,
+    };
+
+    fn debug_copy_eq<T: Debug + Copy + Eq>() {}
+    fn debug_clone<T: Debug + Clone>() {}
+    fn default<T: Default>() {}
+
+    #[test]
+    fn the_enums_are_debug_copy_and_eq() {
+        debug_copy_eq::<Speed>();
+        debug_copy_eq::<ClimateMode>();
+        debug_copy_eq::<SwingMode>();
+        debug_copy_eq::<DeviceError>();
+    }
+
+    #[test]
+    fn the_mock_backends_are_debug_and_clone() {
+        debug_clone::<MockPower>();
+        debug_clone::<MockSpeed>();
+        debug_clone::<MockLight>();
+        debug_clone::<MockPosition>();
+        debug_clone::<MockMedia>();
+        debug_clone::<MockClimate>();
+    }
+
+    #[test]
+    fn the_mock_backends_have_a_default() {
+        default::<MockPower>();
+        default::<MockSpeed>();
+        default::<MockLight>();
+        default::<MockPosition>();
+        default::<MockMedia>();
+        default::<MockClimate>();
+    }
+
+    #[test]
+    fn the_devices_are_debug_and_clone() {
+        debug_clone::<Switch<MockPower>>();
+        debug_clone::<Fan<MockPower, MockSpeed>>();
+        debug_clone::<AirPurifier<MockPower, MockSpeed>>();
+        debug_clone::<Light<MockPower, MockLight>>();
+        debug_clone::<Curtain<MockPower, MockPosition>>();
+        debug_clone::<Television<MockPower, MockMedia>>();
+        debug_clone::<Heater<MockPower, MockClimate>>();
+        debug_clone::<Thermostat<MockPower, MockClimate>>();
+        debug_clone::<AirConditioner<MockPower, MockSpeed, MockClimate>>();
+    }
+}
