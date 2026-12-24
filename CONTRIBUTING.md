@@ -385,9 +385,11 @@ The suite includes mock backend unit tests, integration tests, and doctests.
 
 The `rust` code blocks of `README.md` are doctests too: `src/lib.rs` includes the README under `cfg(doctest)`, so `cargo test --all-features` compiles and runs them. Write each code block of the README between fences, and label each block that is not Rust, for example as `text` or `sh`, because rustdoc treats an indented block or a block without a label as Rust. The first `rust` block of the README must have the same lines as the first example of the crate documentation, except that the README wraps the statements in `fn main` where the crate documentation ends with a hidden `Ok` line. The test `the_readme_example_is_the_first_example_of_the_crate_documentation` in `tests/lib_tests.rs` compares the two.
 
+Another doctest in `src/lib.rs` fails when `Speed`, `ClimateMode`, `SwingMode` or `DeviceError` loses `#[non_exhaustive]`. Add a new variant of one of these enums to its list in that doctest, or the doctest no longer notices the loss of the attribute. A new public type is not checked until it is added by hand: to the tests of the derived traits in `tests/lib_tests.rs` and, for a `#[non_exhaustive]` enum, to that doctest.
+
 ### Unit tests
 
-Unit tests are located in the source file of each mock backend, inside a `#[cfg(test)] mod tests` module.
+The unit tests of each mock backend are located in its source file, inside a `#[cfg(test)] mod tests` module.
 
 They verify the mock backend's contract, including:
 
@@ -396,6 +398,8 @@ They verify the mock backend's contract, including:
 - Input limits.
 - Error cases.
 - State preservation when an operation fails.
+
+One unit test does not belong to a mock: `src/traits/power.rs` tests the default `reset` of `PowerControl` with a test double that records the calls that change the power (ADR-0011).
 
 ### Integration tests
 
@@ -408,7 +412,7 @@ For example:
 
 Integration tests must use the public API through `ind_io::...` and construct devices from mock backends.
 
-The test of the README example is an exception: it reads `README.md` and `src/lib.rs` as text (ADR-0011).
+The test of the README example is an exception: it reads `README.md` and `src/lib.rs` as text (ADR-0011). The tests of the derived traits in `tests/lib_tests.rs` construct no device: they name the public types in generic bounds (ADR-0011).
 
 Device source files do not contain device unit tests.
 

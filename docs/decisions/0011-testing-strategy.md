@@ -12,6 +12,7 @@
 - 2026-10-13 — `test(air_purifier): add AirPurifier integration tests`: each test name states one behavioral claim.
 - 2026-10-23 — `test(error): add DeviceError Display tests`: `tests/error_tests.rs` follows the same layout.
 - 2026-12-23 — `test: compile the README example and compare it with the crate docs`: README Rust code blocks run as doctests, and a test in `tests/lib_tests.rs` checks that the first README example matches the first example of the crate documentation.
+- 2026-12-25 — `test(traits): check the calls that reset makes`, `test: check the derived traits of the public types`, `test(lib): check that the public enums stay non-exhaustive`: tests for the default `reset`, for derived traits and `Default`, and for `#[non_exhaustive]` on the public enums.
 
 **Stage:** 1
 
@@ -32,6 +33,10 @@ Stage 1 tests have two levels.
 **Integration tests** sit in `tests/`. Each source file that has integration tests gets one file, named `<source-file>_tests.rs`. For example, `tests/air_conditioner_tests.rs` tests `devices/air_conditioner.rs`, and `tests/error_tests.rs` tests `error.rs`. They use only the public API (`ind_io::…`) and build each device from mock backends. Devices have no unit tests in their source files.
 
 One test in `tests/lib_tests.rs` is an exception: it does not use the public API and builds no device. It reads `README.md` and `src/lib.rs` as text and fails when the first `rust` block of the README differs from the first example of the crate documentation after accounting for the `fn main` wrapper and the final `Ok` expression. The `rust` code blocks of the README also run as doctests, through an item of `src/lib.rs` that exists only under `cfg(doctest)`.
+
+One unit test does not belong to a mock. `src/traits/power.rs` tests the default `reset` of `PowerControl` with a test double that records the calls that change the power. The double implements a sealed trait, so it lives inside the crate, and it injects no failure.
+
+Two further checks are about the declarations of the public types, not their behavior. Tests in `tests/lib_tests.rs` name the public enums, mock backends and devices in generic bounds, so that they compile only while those types keep their derived traits and the mocks keep `Default`; they construct no value. A doctest in `src/lib.rs` matches every known variant of `Speed`, `ClimateMode`, `SwingMode` and `DeviceError`, and then `_`, with unreachable patterns denied, so it fails when one of these enums loses `#[non_exhaustive]`. When a variant is added, its pattern must also be added to the doctest; otherwise, the check may no longer detect removal of the attribute.
 
 Device integration tests verify the contract at the device level:
 
