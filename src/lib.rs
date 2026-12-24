@@ -508,3 +508,47 @@ pub use types::{ClimateMode, Speed, SwingMode};
 #[cfg(doctest)]
 #[doc = include_str!("../README.md")]
 struct ReadmeDoctests;
+
+// Fails if one of the public enums loses `#[non_exhaustive]`. A doctest is a
+// crate of its own, so the compiler needs each `_` arm below only while the
+// enum has the attribute. Without it, the arm is unreachable, and the denied
+// lint turns that into an error. Add a new variant to the list of its enum, or
+// this no longer notices the loss of the attribute.
+/// ```
+/// #![deny(unreachable_patterns)]
+/// use ind_io::{ClimateMode, DeviceError, Speed, SwingMode};
+///
+/// fn speed(value: Speed) {
+///     match value {
+///         Speed::Off | Speed::Low | Speed::Medium => {}
+///         Speed::High | Speed::Turbo => {}
+///         _ => {}
+///     }
+/// }
+///
+/// fn climate_mode(value: ClimateMode) {
+///     match value {
+///         ClimateMode::Cool | ClimateMode::Heat | ClimateMode::Dry => {}
+///         ClimateMode::Fan | ClimateMode::Auto => {}
+///         _ => {}
+///     }
+/// }
+///
+/// fn swing_mode(value: SwingMode) {
+///     match value {
+///         SwingMode::Off | SwingMode::Vertical => {}
+///         SwingMode::Horizontal | SwingMode::Both => {}
+///         _ => {}
+///     }
+/// }
+///
+/// fn device_error(value: DeviceError) {
+///     match value {
+///         DeviceError::HardwareFailure | DeviceError::InvalidInput => {}
+///         DeviceError::NotSupported | DeviceError::Timeout => {}
+///         _ => {}
+///     }
+/// }
+/// ```
+#[cfg(doctest)]
+struct PublicEnumsAreNonExhaustive;
