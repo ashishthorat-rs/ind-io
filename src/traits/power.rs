@@ -219,3 +219,71 @@ pub trait PowerControl: Sealed {
         self.turn_on()
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[derive(Debug, Clone, Copy, PartialEq)]
+    enum Call {
+        TurnOn,
+        TurnOff,
+    }
+
+    /// A test double that records, in order, the calls that change the power.
+    struct Recorder {
+        on: bool,
+        calls: [Option<Call>; 3],
+        count: usize,
+    }
+
+    impl Recorder {
+        fn new(on: bool) -> Self {
+            Recorder {
+                on,
+                calls: [None; 3],
+                count: 0,
+            }
+        }
+
+        fn record(&mut self, call: Call) {
+            self.calls[self.count] = Some(call);
+            self.count += 1;
+        }
+    }
+
+    impl Sealed for Recorder {}
+
+    impl PowerControl for Recorder {
+        fn turn_on(&mut self) -> Result<(), DeviceError> {
+            self.record(Call::TurnOn);
+            self.on = true;
+            Ok(())
+        }
+
+        fn turn_off(&mut self) -> Result<(), DeviceError> {
+            self.record(Call::TurnOff);
+            self.on = false;
+            Ok(())
+        }
+
+        fn is_on(&self) -> bool {
+            self.on
+        }
+    }
+
+    #[test]
+    fn reset_calls_turn_off_and_then_turn_on() {
+        for start in [false, true] {
+            let mut power = Recorder::new(start);
+
+            power.reset().unwrap();
+
+            assert_eq!(
+                power.calls,
+                [Some(Call::TurnOff), Some(Call::TurnOn), None],
+                "starting with on = {start}"
+            );
+        }
+    }
+}
