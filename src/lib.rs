@@ -377,9 +377,9 @@
 //!
 //! # Example programs
 //!
-//! The project repository has 17 example programs in its `examples` directory.
-//! From a checkout, run one with `cargo run --example <name>`, as in
-//! `cargo run --example basic_fan`. The names are:
+//! The project repository has 17 example programs in its [`examples`]
+//! directory. From a checkout, run one with `cargo run --example <name>`, as
+//! in `cargo run --example basic_fan`. The names are:
 //!
 //! * `basic_switch`, `basic_fan`, `basic_light`, `basic_television` and
 //!   `basic_air_conditioner` each build one device from mock backends and check
@@ -441,7 +441,7 @@
 //! The crate forbids `unsafe` code with `#![forbid(unsafe_code)]`, so the
 //! compiler rejects `unsafe` code in the source of this crate. The attribute
 //! says nothing about dependencies. Lifting the attribute needs a new decision
-//! record in the project's repository.
+//! record in the [project's repository].
 //!
 //! # Status and limits
 //!
@@ -486,6 +486,8 @@
 //! [matching on an error]: crate::DeviceError#matching-on-an-error
 //! [the `Error` trait]: crate::DeviceError#the-error-trait
 //! [provisional]: crate::DeviceError#provisional-variants
+//! [`examples`]: https://github.com/ashishthorat-rs/ind-io/tree/main/examples
+//! [project's repository]: https://github.com/ashishthorat-rs/ind-io
 
 #![no_std]
 #![forbid(unsafe_code)]
