@@ -321,7 +321,7 @@ Adding a trait method is a public API decision. Before proposing one, evaluate t
 
 3. **Dyn compatibility.** The method must be callable through a trait object, such as `&dyn Trait` or `&mut dyn Trait` (ADR-0009). If it cannot be made dyn-compatible, for example because it is generic or returns `Self`, exclude it using `where Self: Sized`. Explain in the pull request that the method is unavailable through trait objects. This is an intentional API decision.
 
-4. **Independence.** An operation must change only the state of its own capability unless its documented contract explicitly states otherwise. The power state changes only through `PowerControl` (ADR-0008).
+4. **Independence.** An operation must change only the state of its own capability unless its documented contract explicitly states otherwise. Under the capability contract, power state is changed through `PowerControl` (ADR-0008).
 
 5. **Getters and setters.** A getter returns a plain value from locally available state. An operation that can fail returns `Result<(), DeviceError>` (ADR-0006).
 
