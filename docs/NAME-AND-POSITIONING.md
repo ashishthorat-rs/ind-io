@@ -1,6 +1,6 @@
 # Name and Positioning
 
-This document records what `ind-io` is called, what it claims to be, and what it does not claim. It is a project-identity record, not an architecture decision record: the ADRs in the `decisions` folder cover technical decisions only. The README will give the short public version and links here. CONTRIBUTING covers contributor guidance.
+This document records what `ind-io` is called, what it claims to be, and what it does not claim. It is a project-identity record, not an architecture decision record: the ADRs in the `decisions` folder cover technical decisions only. The README gives the short public version and links here. CONTRIBUTING covers contributor guidance.
 
 **Decided:** 2026-09-20
 
@@ -85,5 +85,5 @@ Wording policy, applied to the README, crate documentation, and `Cargo.toml` des
 Reopen this document when any of these happens:
 
 - The first real hardware backend lands: update "What `ind-io` Controls" and "What `ind-io` Does Not Claim", which describe Stage 1;
-- A first industrial backend, such as Modbus or BACnet, is planned: reconsider the wording policy and whether the description and keywords can now name industrial use;
+- A first industrial backend, such as Modbus or BACnet, is planned: review the wording policy in preparation, but keep industrial use out of the description and keywords until the backend exists;
 - A review finds that the README's first paragraph reads like the Linux IIO crate, which means the wording policy is not working.
