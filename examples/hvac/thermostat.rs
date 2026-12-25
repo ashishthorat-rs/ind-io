@@ -1,14 +1,15 @@
 //! Zone thermostats with heat/cool changeover and a night setback.
 //!
 //! Each zone is a `Thermostat` with two setpoints and a dead band between
-//! them: below the heating setpoint the zone heats, above the cooling
-//! setpoint it cools, and in between it is switched off. The application
-//! chooses the setpoints. It selects the occupied or night profile and
-//! applies it to each zone. The same set of room readings can therefore
-//! produce different demands under the two profiles, with each zone
-//! evaluated using its own reading. The room readings are made up, because
-//! ind-io does not read sensors or provide a control strategy, and the
-//! backends are mocks.
+//! them. Below the heating setpoint the application requests heating; above
+//! the cooling setpoint it requests cooling; in between it switches the
+//! thermostat off. The application chooses the setpoints. It selects the
+//! occupied or night profile and applies it to each zone. The same set of
+//! room readings can therefore produce different demands under the two
+//! profiles, with each zone evaluated using its own reading. The room
+//! readings are made up, because ind-io does not read sensors or provide a
+//! control strategy, and the backends are mocks. The example does not model
+//! real HVAC equipment or a real control system.
 //!
 //! Run it with `cargo run --example hvac_thermostat`.
 
