@@ -4,7 +4,7 @@
 
 This guide explains how to prepare your development environment, validate changes, write commits, and submit pull requests. It also documents the engineering conventions and architectural requirements that contributors must follow when changing the crate.
 
-The project's identity and positioning are defined in [`docs/NAME-AND-POSITIONING.md`](docs/NAME-AND-POSITIONING.md). Read its wording policy before changing how the project is described, including in crate documentation and the README.
+The project's identity and positioning are defined in [`docs/NAME-AND-POSITIONING.md`](https://github.com/ashishthorat-rs/ind-io/blob/main/docs/NAME-AND-POSITIONING.md). Read its wording policy before changing how the project is described, including in crate documentation and the README.
 
 ## Before you start
 
@@ -13,7 +13,7 @@ Before making a contribution:
 - **Read the crate documentation.** Run `cargo doc --no-deps --open` to build and open it in your browser. The crate documentation explains how the capability traits, devices, and mock backends fit together.
 - **Check existing issues and discussions.** Look for related work before starting a change.
 - **Discuss larger changes first.** Open an issue before implementing a new capability, device, backend, or other substantial change. Explain the problem, the proposed change, and its intended scope. Small fixes and documentation corrections generally do not require an issue.
-- **Read relevant decision records.** Review the records in [`docs/decisions`](docs/decisions) that apply to the area you intend to change (see [Decision records](#decision-records)).
+- **Read relevant decision records.** Review the records in [`docs/decisions`](https://github.com/ashishthorat-rs/ind-io/tree/main/docs/decisions) that apply to the area you intend to change (see [Decision records](#decision-records)).
 
 ### Reporting a bug
 
@@ -260,7 +260,7 @@ Do not use an unconditional force push.
 
 ## Decision records
 
-Technical decisions are documented in [`docs/decisions`](docs/decisions). Each decision has a numbered record, such as `0001-msrv-and-lockfile-policy.md`.
+Technical decisions are documented in [`docs/decisions`](https://github.com/ashishthorat-rs/ind-io/tree/main/docs/decisions). Each decision has a numbered record, such as `0001-msrv-and-lockfile-policy.md`.
 
 Decision records cover technical decisions only. The project's identity and positioning are documented separately in `docs/NAME-AND-POSITIONING.md`.
 
