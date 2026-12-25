@@ -35,6 +35,8 @@ fn reset(&mut self) -> Result<(), DeviceError> {
 
 These methods do not require every device to implement them independently. ADR-0008 records the behavior `reset` must have.
 
+Other capability traits have default methods too: `PositionControl` has `open`, `close`, `is_open` and `is_closed`, and `MediaControl` has `toggle_mute`.
+
 `toggle` and `reset` first merged on 2026-09-30 in `feat(traits): add PowerControl capability` with a `where Self: Sized` clause, on the belief that default methods calling other trait methods require it. They do not. The clause makes the methods unavailable through a trait object such as `&mut dyn PowerControl`. The commit named in `Recorded` removed it.
 
 ## Decision
@@ -43,17 +45,19 @@ Capability trait default methods that are intended to be generally usable throug
 
 The Stage 1 `PowerControl` contract provides these as default methods without `where Self: Sized`:
 ```rust
-fn toggle(&mut self) -> Result<(), DeviceError>
-fn reset(&mut self) -> Result<(), DeviceError>
+fn toggle(&mut self) -> Result<(), DeviceError>;
+fn reset(&mut self) -> Result<(), DeviceError>;
 ```
 
 The capability traits remain dyn compatible (the current Rust terminology for traits that can be used as trait objects), and these default methods are callable through trait-object references. Application code can then operate on devices of different types through a common capability, without knowing the concrete type.
+
+The default methods of `PositionControl` and `MediaControl` carry no `Self: Sized` constraint either, so they can be called through trait objects too.
 
 Not every method must be dyn compatible. A method that genuinely cannot satisfy the dyn-compatibility requirements, for example because it is generic or returns `Self`, may be excluded with `where Self: Sized`. The trait stays dyn compatible, the method is unavailable through trait objects, and adding one must be a deliberate API decision.
 
 A default method is defined only when its behavior is valid for every implementation of the capability. `toggle` qualifies for `PowerControl` because the capability defines `is_on`, `turn_on` and `turn_off`. A method is not added as a default merely because it is convenient.
 
-Tests guard the Stage 1 contract by calling the default methods through `&mut dyn PowerControl` references in the mock and device tests.
+Tests guard the Stage 1 contract by calling the default methods through `&mut dyn PowerControl` references in the mock and device tests. The device tests also call the default methods of `PositionControl` and `MediaControl` through trait objects.
 
 ## Alternatives Considered
 
