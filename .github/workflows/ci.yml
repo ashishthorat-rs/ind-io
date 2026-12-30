@@ -103,3 +103,55 @@ jobs:
 
       - name: Cargo doc
         run: RUSTDOCFLAGS="-D warnings" cargo doc --no-deps --all-features
+
+  doctest_error_codes:
+    name: Doctest error codes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # Stable rustdoc does not compare the error code of a compile_fail
+      # block; a nightly does. CONTRIBUTING.md names the same date.
+      - name: Install pinned nightly toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: nightly-2026-12-22
+
+      # Runs from the repository, so it uses the toolchain that the tests use.
+      - name: Check that rustdoc compares error codes
+        run: |
+          # This block states E0308 and fails with E0425, so it must not pass.
+          # The message below is therefore the expected output.
+          source="$RUNNER_TEMP/wrong_code.rs"
+          log="$RUNNER_TEMP/wrong_code.log"
+          printf '//! ```compile_fail,E0308\n//! let _ = missing;\n//! ```\n' > "$source"
+          if rustdoc --test "$source" > "$log" 2>&1; then
+            cat "$log"
+            echo "rustdoc accepted a wrong error code"
+            exit 1
+          fi
+          grep 'Some expected error codes were not found' "$log" || {
+            cat "$log"
+            exit 1
+          }
+
+      - name: Run the documentation tests
+        run: |
+          set -o pipefail
+          cargo test --color never --doc --all-features 2>&1 | tee "$RUNNER_TEMP/doctest.log"
+
+      # rustdoc silently ignores a misspelled code, so each block must open
+      # exactly as ```compile_fail,E0277 does, with its own code. Change the
+      # number here when a block is added or removed.
+      - name: Check that every compile_fail block ran
+        env:
+          COMPILE_FAIL_BLOCKS: 8
+        run: |
+          start='^[[:space:]]*(//[/!])?[[:space:]]*'
+          written=$(grep -rhE '(`{3,}|~{3,}).*compile_fail' src README.md | wc -l)
+          coded=$(grep -rhE "$start"'```compile_fail,E[0-9]{4}[[:space:]]*$' src README.md | wc -l)
+          passed=$(grep -c ' - compile fail \.\.\. ok$' "$RUNNER_TEMP/doctest.log" || true)
+          echo "expected: $COMPILE_FAIL_BLOCKS, written: $written, with an error code: $coded, passed: $passed"
+          test "$written" -eq "$COMPILE_FAIL_BLOCKS"
+          test "$coded" -eq "$written"
+          test "$passed" -eq "$written"

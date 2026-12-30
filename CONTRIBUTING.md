@@ -50,13 +50,14 @@ The repository is organized as follows:
 
 Install Rust using [rustup](https://rustup.rs).
 
-The project checks the stable toolchain, the minimum supported Rust version (MSRV) 1.75.0, and the `thumbv6m-none-eabi` target.
+The project checks the stable toolchain, the minimum supported Rust version (MSRV) 1.75.0, and the `thumbv6m-none-eabi` target. One more check uses a pinned nightly toolchain: see [Check the error codes of `compile_fail` doctests](#check-the-error-codes-of-compile_fail-doctests).
 
 Install the required toolchains, components, and target:
 
 ```sh
 rustup toolchain install stable
 rustup toolchain install 1.75.0
+rustup toolchain install nightly-2026-12-22 --profile minimal  # only to check compile_fail error codes
 rustup component add rustfmt clippy --toolchain stable
 rustup target add thumbv6m-none-eabi --toolchain stable
 ```
@@ -85,7 +86,7 @@ This confirms that your development environment can build and test the crate.
 
 ## Checks before you push
 
-CI runs on every push to `main` and on every pull request to `main`. All six CI jobs must pass.
+CI runs on every push to `main` and on every pull request to `main`. All seven CI jobs must pass.
 
 Run the following four checks before pushing your changes. Each command must complete successfully.
 
@@ -143,6 +144,21 @@ Before creating the worktree, commit the changes you intend to validate and ensu
 The third command corresponds to the `no_std compile check` job. It uses the stable toolchain and verifies that the library compiles for a target without `std`. It does not build examples or link an executable. Tests run on the host (ADR-0002 and ADR-0011).
 
 When changing code, examples, or `Cargo.toml`, also run the example loop and these three additional checks before opening a pull request.
+
+### Check the error codes of `compile_fail` doctests
+
+Some doctests are `compile_fail` blocks: code that must not compile. After the opening backticks of such a block, write `compile_fail,E0277`, with the code of the compiler error that the block must cause, and nothing else on the line. Stable `rustdoc` checks only that the block does not compile. The `Doctest error codes` job runs the documentation tests with `nightly-2026-12-22`, which also compares the code.
+
+The job fails when a block states a wrong code or no code, or does not run. It also fails when its `rustdoc` does not compare codes. The job expects an exact number of `compile_fail` blocks, set as `COMPILE_FAIL_BLOCKS` in `.github/workflows/ci.yml`. A pull request that adds or removes a block changes that number.
+
+When you add or change a `compile_fail` block, run the documentation tests with the same nightly:
+
+```sh
+rustup toolchain install nightly-2026-12-22 --profile minimal
+cargo +nightly-2026-12-22 test --doc --all-features
+```
+
+To move to a newer nightly, change the date in `.github/workflows/ci.yml` and everywhere it appears in this file, in the same pull request.
 
 ### Validate every commit
 
@@ -238,13 +254,14 @@ Follow this process:
 
 7. **Address review feedback.** Make requested changes in focused commits, respond to review comments, and rerun the relevant checks.
 
-8. **Wait for CI.** All six CI jobs must pass before the pull request is merged:
+8. **Wait for CI.** All seven CI jobs must pass before the pull request is merged:
    - `Test (stable)`
    - `MSRV (1.75.0)`
    - `no_std compile check`
    - `Clippy`
    - `Format`
    - `Rustdoc`
+   - `Doctest error codes`
 
 Keep each pull request focused on one subject. Submit a separate pull request for a correction to something that has already been merged.
 
