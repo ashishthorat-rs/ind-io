@@ -13,6 +13,7 @@
 - 2026-10-23 — `test(error): add DeviceError Display tests`: `tests/error_tests.rs` follows the same layout.
 - 2026-12-23 — `test: compile the README example and compare it with the crate docs`: README Rust code blocks run as doctests, and a test in `tests/lib_tests.rs` checks that the first README example matches the first example of the crate documentation.
 - 2026-12-25 — `test(traits): check the calls that reset makes`, `test: check the derived traits of the public types`, `test(lib): check that the public enums stay non-exhaustive`: tests for the default `reset`, for derived traits and `Default`, and for `#[non_exhaustive]` on the public enums.
+- 2026-12-30 — `ci: check compile_fail error codes on a pinned nightly`: the documentation tests also run on a pinned nightly, which compares the error code of each `compile_fail` block.
 
 **Stage:** 1
 
@@ -46,7 +47,9 @@ Device integration tests verify the contract at the device level:
 
 Each test name states one behavioral claim, for example `reset_leaves_the_device_on_with_settings_unchanged`. A failing test then names the promise that broke.
 
-CI runs the tests as one of six checks on every pull request to `main`: formatting, Clippy on stable, the tests, the tests on the minimum supported Rust version (1.75.0, ADR-0001), a `no_std` compile check of the library for `thumbv6m-none-eabi` (ADR-0002), and a documentation build with rustdoc warnings denied. The job that runs the tests on stable also runs every example program. The embedded job covers the library only, and the tests run on the host.
+CI runs these checks on every pull request to `main`: formatting, Clippy on stable, the tests, the tests on the minimum supported Rust version (1.75.0, ADR-0001), a `no_std` compile check of the library for `thumbv6m-none-eabi` (ADR-0002), a documentation build with rustdoc warnings denied, and a run of the documentation tests on a pinned nightly. The job that runs the tests on stable also runs every example program. The embedded job covers the library only, and the tests run on the host.
+
+Some doctests are `compile_fail` blocks that state the error code they expect. Stable rustdoc checks only that such a block does not compile, so a block that fails for another reason still passes. The run on the pinned nightly compares the code. That job fails when a block states a wrong code or no code, or does not run, and when the number of blocks differs from the number in the workflow. It also fails if its rustdoc does not compare codes.
 
 The Stage 1 mocks do not simulate backend failures. Tests therefore cover the errors the contract defines for them, which are `InvalidInput` for out-of-range values with state left unchanged (ADR-0004). Injecting `HardwareFailure`, `NotSupported` and `Timeout` is deferred until a backend produces them.
 
@@ -100,6 +103,7 @@ There is no hardware backend. Reconsider with the first real backend in Stage 2.
 - No failure path beyond invalid input is tested, because nothing produces it yet.
 - The naming and layout conventions are not mechanically enforced.
 - Some behavior is checked at both levels, in a mock's unit tests and in the device tests.
+- The error codes are compared on one dated nightly toolchain, and the date is changed by hand.
 
 ## Evidence Still Missing
 
